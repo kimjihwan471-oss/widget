@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>입력 시각화 위젯</title>
+    <style>
+        body {
+            background-color: #1e1e1e;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            font-family: sans-serif;
+            overflow: hidden;
+        }
+
+        /* 키보드 컨테이너 */
+        .keyboard {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        /* 개별 키 스타일 */
+        .key {
+            width: 60px;
+            height: 60px;
+            background-color: #2d2d2d;
+            border: 2px solid #444;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            font-weight: bold;
+            transition: all 0.05s ease;
+        }
+
+        /* 키를 눌렀을 때의 효과 */
+        .key.active {
+            background-color: #3b82f6;
+            border-color: #60a5fa;
+            transform: scale(0.95);
+            box-shadow: 0 0 15px rgba(59, 130, 246, 0.6);
+        }
+
+        /* 마우스 상태 표시 영역 */
+        .mouse-box {
+            display: flex;
+            gap: 15px;
+        }
+
+        .mouse-btn {
+            width: 80px;
+            height: 50px;
+            background-color: #2d2d2d;
+            border: 2px solid #444;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            color: #888;
+        }
+
+        .mouse-btn.active {
+            background-color: #10b981;
+            border-color: #34d399;
+            color: white;
+            box-shadow: 0 0 15px rgba(16, 185, 129, 0.6);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 예시로 A, S, D, F 키만 구현 -->
+    <div class="keyboard">
+        <div class="key" id="KeyA">A</div>
+        <div class="key" id="KeyS">S</div>
+        <div class="key" id="KeyD">D</div>
+        <div class="key" id="KeyF">F</div>
+    </div>
+
+    <!-- 마우스 클릭 상태 표시 -->
+    <div class="mouse-box">
+        <div class="mouse-btn" id="mouseLeft">마우스 좌클릭</div>
+        <div class="mouse-btn" id="mouseRight">마우스 우클릭</div>
+    </div>
+
+    <script>
+        // 1. 키보드 입력 감지
+        window.addEventListener('keydown', (e) => {
+            // e.code는 물리적인 키 위치를 나타냅니다 (예: 'KeyA', 'Space 등)
+            const keyElement = document.getElementById(e.code);
+            if (keyElement) {
+                keyElement.classList.add('active');
+            }
+        });
+
+        window.addEventListener('keyup', (e) => {
+            const keyElement = document.getElementById(e.code);
+            if (keyElement) {
+                keyElement.classList.remove('active');
+            }
+        });
+
+        // 2. 마우스 클릭 감지
+        window.addEventListener('mousedown', (e) => {
+            if (e.button === 0) document.getElementById('mouseLeft').classList.add('active');
+            if (e.button === 2) document.getElementById('mouseRight').classList.add('active');
+        });
+
+        window.addEventListener('mouseup', (e) => {
+            if (e.button === 0) document.getElementById('mouseLeft').classList.remove('active');
+            if (e.button === 2) document.getElementById('mouseRight').classList.remove('active');
+        });
+
+        // 우클릭 시 메뉴 뜨는 것 방지 (마우스 테스트용)
+        window.addEventListener('contextmenu', (e) => e.preventDefault());
+    </script>
+
+</body>
+</html>
